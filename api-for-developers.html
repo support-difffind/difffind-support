@@ -26,7 +26,7 @@
       <a href="faq.html">FAQ</a>
     </nav>
     <div class="header-spacer"></div>
-    <a class="app-link" href="https://app.diffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
+    <a class="app-link" href="https://app.difffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
   </div>
 </header>
 
@@ -34,13 +34,14 @@
   <div class="breadcrumb"><a href="index.html">Support</a> / API &amp; Developers</div>
 
   <h1>API &amp; developers</h1>
-  <p class="subtitle">Everything the DiffFind UI does is available directly from a REST API.</p>
+  <p class="subtitle">DiffFind's comparison engine is available from a REST API.</p>
 
   <div class="toc">
     <div class="toc-title">On this page</div>
     <ul>
       <li><a href="#docs">Interactive docs</a></li>
       <li><a href="#compare">POST /v1/compare</a></li>
+      <li><a href="#find">POST /v1/find</a></li>
       <li><a href="#locate">POST /v1/locate</a></li>
       <li><a href="#load">POST /v1/load</a></li>
       <li><a href="#format">POST /v1/format</a></li>
@@ -60,7 +61,7 @@
 
   <h2 id="compare">POST /v1/compare</h2>
   <p>The core endpoint. Compares <code>before</code> and <code>after</code> content and returns the changes.</p>
-  <pre><code>curl -s -X POST https://app.diffind.com/v1/compare \
+  <pre><code>curl -s -X POST https://app.difffind.com/v1/compare \
   -H 'Content-Type: application/json' \
   -d '{"before": "Payment is due within 30 days.", "after": "Payment is due within 15 days.", "options": {"semantic": true}}'</code></pre>
   <p><strong>Key <code>options</code> fields:</strong></p>
@@ -72,17 +73,26 @@
       <tr><td><code>format</code></td><td>auto</td><td><code>"text"</code>, <code>"json"</code>, <code>"yaml"</code>, <code>"xml"</code>, or <code>"csv"</code>.</td></tr>
       <tr><td><code>caseSensitive</code></td><td><code>true</code></td><td>Case-sensitive comparison.</td></tr>
       <tr><td><code>normalizeWhitespace</code></td><td><code>false</code></td><td>Collapse whitespace runs before comparing.</td></tr>
+      <tr><td><code>normalizeHyphenation</code></td><td><code>false</code></td><td>Text only. Rejoin words hyphenated across line or page breaks.</td></tr>
       <tr><td><code>detectMoves</code></td><td><code>true</code></td><td>Best-effort detection of relocated content.</td></tr>
-      <tr><td><code>llm</code></td><td>heuristic</td><td><code>{ provider: "heuristic" | "claude" | "openai" | "gemini", model?, apiKey? }</code></td></tr>
+      <tr><td><code>llm</code></td><td>heuristic</td><td><code>{ provider, model? }</code>, where provider is <code>"heuristic"</code>, <code>"claude"</code>, <code>"openai"</code>, <code>"gemini"</code>, <code>"groq"</code>, <code>"openrouter"</code>, or <code>"difffind"</code> (Standard AI)</td></tr>
       <tr><td><code>customInstructions</code></td><td>none</td><td>Free-text guidance for the AI prompt (max 2000 chars). Ignored when <code>semantic</code> is false or the provider is heuristic.</td></tr>
     </tbody>
   </table>
+  <p>API keys are never sent in the request body. Providers other than <code>heuristic</code> need a signed-in session with a saved key (or, for <code>difffind</code>, remaining monthly analyses), so anonymous API calls should use the default.</p>
   <p>
     JSON, YAML, XML, and CSV are compared structurally — the response's <code>lexical.path</code>
     is an RFC 6901 JSON Pointer (e.g. <code>/timeout</code>, or <code>/0/age</code> for a CSV cell)
     instead of a text range. See <a href="ai-semantic-analysis.html">AI Semantic Analysis</a> for
     what the <code>semantic</code> block on each change contains, including verification.
   </p>
+
+  <h2 id="find">POST /v1/find</h2>
+  <p>Semantic search over raw content. It works without running a comparison first.</p>
+  <pre><code>curl -s -X POST https://app.difffind.com/v1/find \
+  -H 'Content-Type: application/json' \
+  -d '{"query": "payment deadlines", "before": {"type": "text", "text": "Payment is due within 30 days of invoice."}}'</code></pre>
+  <p>Returns ranked <code>matches</code> and an <code>answer</code> for each side (which may be <code>null</code>). Add <code>"answers": "builtin"</code> to get word-for-word answers without an AI provider.</p>
 
   <h2 id="locate">POST /v1/locate</h2>
   <p>
@@ -91,7 +101,7 @@
     exact location; it's exposed as its own endpoint since it's useful to any client rendering its
     own view of a structural diff.
   </p>
-  <pre><code>curl -s -X POST https://app.diffind.com/v1/locate \
+  <pre><code>curl -s -X POST https://app.difffind.com/v1/locate \
   -H 'Content-Type: application/json' \
   -d '{"before": "{\"timeout\": 500}", "after": "{\"timeout\": 200}", "granularity": "json"}'</code></pre>
   <p>
@@ -101,8 +111,8 @@
   </p>
 
   <h2 id="load">POST /v1/load</h2>
-  <p>Fetches document content server-side for use as compare input — either a GET request to a URL, or a full curl command.</p>
-  <pre><code>curl -s -X POST https://app.diffind.com/v1/load \
+  <p>Fetches document content server-side for use as compare input — either a GET request to a URL, or a full curl command. Responses are limited to 5 MB with a 15-second timeout, and only public addresses are allowed.</p>
+  <pre><code>curl -s -X POST https://app.difffind.com/v1/load \
   -H 'Content-Type: application/json' \
   -d '{"source": "url", "url": "https://api.example.com/config"}'</code></pre>
   <div class="callout warn">
@@ -113,9 +123,12 @@
 
   <h2 id="format">POST /v1/format</h2>
   <p>Pretty-prints JSON/YAML/XML/CSV content. Best-effort: content that isn't valid for its format comes back unchanged with <code>changed: false</code> rather than an error.</p>
-  <pre><code>curl -s -X POST https://app.diffind.com/v1/format \
+  <pre><code>curl -s -X POST https://app.difffind.com/v1/format \
   -H 'Content-Type: application/json' \
   -d '{"content": "{\"a\":1,\"b\":2}"}'</code></pre>
+
+  <p>Two related endpoints: <code>POST /v1/source/resolve</code> retrieves a document from a Google sharing link or public URL, and <code>POST /v1/docx/html</code> converts a Word file.</p>
+  <p>Requests are rate limited per IP address.</p>
 
   <h2 id="health">GET /health</h2>
   <p>Liveness check: <code>{ "status": "ok", "uptimeSeconds": 12.3 }</code>.</p>

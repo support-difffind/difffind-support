@@ -26,7 +26,7 @@
       <a href="faq.html">FAQ</a>
     </nav>
     <div class="header-spacer"></div>
-    <a class="app-link" href="https://app.diffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
+    <a class="app-link" href="https://app.difffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
   </div>
 </header>
 
@@ -40,7 +40,7 @@
     <div class="toc-title">On this page</div>
     <ul>
       <li><a href="#do-i-need-an-account">Do I need an account?</a></li>
-      <li><a href="#signing-in">Signing in with Google</a></li>
+      <li><a href="#signing-in">Signing in</a></li>
       <li><a href="#provider-keys">Managing provider API keys</a></li>
       <li><a href="#default-settings">Your default analysis settings</a></li>
       <li><a href="#signing-out">Signing out</a></li>
@@ -50,54 +50,47 @@
 
   <h2 id="do-i-need-an-account">Do I need an account?</h2>
   <p>
-    No. You can compare documents, including with the Heuristic AI provider, without signing in.
-    Signing in mainly buys you one thing: your AI provider settings (which provider/model you use,
-    and any API keys you've added) are saved to your account instead of just your current browser,
-    so they follow you across devices and browser sessions.
+    Not to compare documents. You need one to use AI: the free monthly <strong>Standard AI</strong> analyses, or your
+    own provider API key. Your settings then follow you across devices.
   </p>
 
-  <h2 id="signing-in">Signing in with Google</h2>
+  <h2 id="signing-in">Signing in</h2>
   <p>
-    Click <strong>Log in</strong> in the top right of the app. DiffFind uses Google sign-in only —
-    there's no separate DiffFind password to create or remember. After you approve access, you're
-    signed in and your name/avatar appear where the login button was.
+    Click <strong>Login</strong> in the top right of the app, then continue with <strong>Google</strong> or
+    <strong>Apple</strong>, or create an account with an email address and a password of at least 8 characters.
+    There's no self-service password reset yet; <a href="contact.html">contact us</a> if you're locked out.
   </p>
 
   <h2 id="provider-keys">Managing provider API keys</h2>
-  <p>
-    Open the gear icon to open <strong>Settings</strong>. Each real AI provider (Claude, OpenAI,
-    Gemini) has its own section:
-  </p>
+  <p>Open <strong>Settings</strong> and select a provider:</p>
   <ul>
-    <li><strong>Add or replace a key</strong> — paste it into that provider's API key field. It saves automatically; there's no separate Save button.</li>
-    <li><strong>Check what's connected</strong> — a configured provider shows a short hint instead of the full key, since the full key is never sent back to your browser once saved.</li>
-    <li><strong>Remove a key</strong> — clear that provider's connection from the same panel to stop using it.</li>
+    <li><strong>Add API Key</strong> — paste your key and click <strong>Save</strong>.</li>
+    <li><strong>Replace Key</strong> — swap in a new key. A saved key is only ever shown as a short hint.</li>
+    <li><strong>Test</strong> — runs a real comparison with the key to check that it works.</li>
+    <li><strong>Remove</strong> — deletes the key immediately. You can also do this from the <a href="https://app.difffind.com/account" target="_blank" rel="noopener noreferrer">Account page</a>.</li>
   </ul>
   <p>
     See <a href="ai-semantic-analysis.html#api-keys">where your key is stored</a> and
-    <a href="privacy-and-security.html">how it's protected</a> for the details behind this.
+    <a href="privacy-and-security.html">how it's protected</a>.
   </p>
 
   <h2 id="default-settings">Your default analysis settings</h2>
   <p>
-    Settings also remembers which provider/model you last picked and whether semantic analysis is
-    on by default, so you don't have to reconfigure it on every visit. Comparison options that
-    aren't provider-related (Case sensitive, Normalize whitespace, Detect moves, Format, and the
-    Show filters) are saved per-browser rather than per-account.
+    Your account remembers the provider and model you saved. Comparison options (Analysis, Case sensitive, the
+    Normalize options, Detect moves, Format, and the Show filters) are saved in your browser instead.
   </p>
 
   <h2 id="signing-out">Signing out</h2>
   <p>
-    Click <strong>Log out</strong> where your name/avatar appear. This ends your signed-in session
-    on that browser; your saved provider connections and settings are still there the next time you
-    sign back in.
+    Open the account menu in the top right and choose to log out. Your saved keys and settings remain for next time.
   </p>
 
   <h2 id="account-deletion">Deleting your account or data</h2>
   <p>
-    There's no self-service "delete account" button yet. To have your account, saved provider
-    keys, and associated data removed, <a href="contact.html">contact us</a> from the email address
-    associated with your account and we'll take care of it.
+    Go to the <a href="https://app.difffind.com/account" target="_blank" rel="noopener noreferrer">Account page</a>,
+    scroll to <strong>Delete account</strong>, type your email address to confirm, and click
+    <strong>Delete my account</strong>. This permanently removes your account, sessions, settings, and connected API
+    keys. It can't be undone. If you can't sign in, <a href="contact.html">contact us</a>.
   </p>
 
   <div class="next-steps">

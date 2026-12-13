@@ -26,7 +26,7 @@
       <a href="faq.html">FAQ</a>
     </nav>
     <div class="header-spacer"></div>
-    <a class="app-link" href="https://app.diffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
+    <a class="app-link" href="https://app.difffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
   </div>
 </header>
 
@@ -34,16 +34,19 @@
   <div class="breadcrumb"><a href="index.html">Support</a> / Comparing Documents</div>
 
   <h1>Comparing documents</h1>
-  <p class="subtitle">Formats, comparison options, loaders, and the inline diff view in detail.</p>
+  <p class="subtitle">Formats, comparison options, loaders, documents and spreadsheets, and the diff view in detail.</p>
 
   <div class="toc">
     <div class="toc-title">On this page</div>
     <ul>
       <li><a href="#formats">Supported formats</a></li>
       <li><a href="#options">Comparison options</a></li>
-      <li><a href="#loaders">Loading content: URL, curl, and File</a></li>
+      <li><a href="#loaders">Loading content</a></li>
+      <li><a href="#google-drive">Google Drive, Docs &amp; Sheets</a></li>
       <li><a href="#pretty-print">Pretty print</a></li>
       <li><a href="#pdf">Comparing PDFs</a></li>
+      <li><a href="#word">Comparing Word documents</a></li>
+      <li><a href="#spreadsheets">Comparing spreadsheets</a></li>
       <li><a href="#inline-diff">The inline diff view</a></li>
       <li><a href="#change-cards">Change cards and jump-to-line</a></li>
       <li><a href="#find">Finding text before you compare</a></li>
@@ -54,8 +57,8 @@
   <h2 id="formats">Supported formats</h2>
   <p>
     DiffFind compares <strong>Text</strong>, <strong>JSON</strong>, <strong>YAML</strong>,
-    <strong>XML</strong>, <strong>CSV</strong>, and <strong>PDF</strong> (via the File loader).
-    Format is auto-detected — JSON is checked first, then XML, then YAML, then CSV, falling back
+    <strong>XML</strong>, and <strong>CSV</strong>, plus <strong>PDF</strong>, <strong>Word (.docx)</strong>, and
+    <strong>Excel (.xls/.xlsx)</strong> documents. For pasted or loaded text, the format is auto-detected — JSON is checked first, then XML, then YAML, then CSV, falling back
     to plain text — or you can force one with the Format dropdown.
   </p>
   <p>
@@ -77,24 +80,42 @@
     <tbody>
       <tr><td>Case sensitive</td><td>On</td><td>Treats differently-cased text as a change.</td></tr>
       <tr><td>Normalize whitespace</td><td>Off</td><td>Collapses whitespace runs before comparing, so whitespace-only differences don't show up as changes.</td></tr>
+      <tr><td>Normalize hyphenation</td><td>Off</td><td>Text only. Rejoins words hyphenated across a line or page break (common in PDFs), while keeping intentional hyphens. Ambiguous cases are left as they are.</td></tr>
       <tr><td>Detect moves</td><td>On</td><td>Best-effort detection of content that was relocated rather than edited, shown as its own change type.</td></tr>
       <tr><td>Format</td><td>Auto</td><td>Forces Text / JSON / YAML / XML / CSV instead of auto-detecting.</td></tr>
     </tbody>
   </table>
-  <p>Every option — plus the Analysis mode and the Show filters below — is remembered in your browser and restored the next time you visit. <strong>Reset</strong> in the toolbar clears everything, including Before/After content, back to defaults.</p>
+  <p>Every option — plus the Analysis mode and the Show filters below — is remembered in your browser and restored the next time you visit. <strong>Reset</strong> in the toolbar clears everything, including Before/After content, back to defaults. <strong>Clear results</strong> removes the results and highlights but keeps your content loaded.</p>
 
-  <h2 id="loaders">Loading content: URL, curl, and File</h2>
-  <p>Each Before/After panel has a loader dropdown next to it:</p>
+  <h2 id="loaders">Loading content</h2>
+  <p>Each Before/After panel has its own loader dropdown, so you can mix sources:</p>
   <ul>
-    <li><strong>Plain</strong> (default) — type or paste directly into the textarea.</li>
-    <li><strong>URL</strong> — runs a GET request and loads the response body. This happens server-side, so the target doesn't need to allow cross-origin requests from DiffFind.</li>
-    <li><strong>curl</strong> — paste a full curl command (e.g. <code>curl -X POST '...' -H '...' -d '...'</code>); it's parsed and executed server-side, and the response body becomes your comparison input.</li>
-    <li><strong>File</strong> — reads a local file directly in your browser (no server round trip), including <code>.pdf</code> files — see <a href="#pdf">Comparing PDFs</a>.</li>
+    <li><strong>Plain</strong> (default) — type or paste directly into the text box.</li>
+    <li><strong>URL</strong> — runs a GET request from DiffFind's server and loads the response. Google links are recognised automatically.</li>
+    <li><strong>cURL</strong> — paste a full curl command (e.g. <code>curl -X POST '...' -H '...' -d '...'</code>); it's run from DiffFind's server and the response body is loaded.</li>
+    <li><strong>File</strong> — loads a local file. PDF and spreadsheet files are read in your browser; Word files are uploaded for conversion (see <a href="#word">below</a>).</li>
+    <li><strong>Google Drive</strong> — loads a Google sharing link.</li>
   </ul>
+  <p>cURL and plain URL loads have a 15-second timeout and a 5 MB response limit. On the web app only public internet addresses are reachable, not <code>localhost</code> or private networks.</p>
   <div class="callout warn">
-    <strong>URL and curl loading fetch whatever address you give them, from DiffFind's server.</strong>
-    Only point them at URLs and commands you trust — don't paste one you got from someone else without checking it first.
+    <strong>A curl command is executed exactly as written.</strong>
+    Don't paste one you got from someone else without checking it first.
   </div>
+
+  <h2 id="google-drive">Google Drive, Docs &amp; Sheets</h2>
+  <p>Choose <strong>Google Drive</strong> (or paste a Google link into <strong>URL</strong>) and paste the sharing link:</p>
+  <ul>
+    <li><strong>Google Sheets</strong> — every worksheet is compared, as a spreadsheet.</li>
+    <li><strong>Google Docs</strong> — compared like a Word file.</li>
+    <li><strong>Google Slides</strong> — compared as a PDF.</li>
+    <li><strong>Drive files</strong> — PDF, XLSX, DOCX, CSV, JSON, XML, YAML, and text.</li>
+  </ul>
+  <p>
+    On the web app, the link must let anyone with it <em>view and download</em> the file — DiffFind doesn't sign in
+    to your Google account. If that isn't appropriate for a confidential document, download it and use the
+    <strong>File</strong> loader instead. After editing the source, press <strong>Refresh and compare</strong> to
+    fetch both documents again. Google's export can drop some formatting and charts.
+  </p>
 
   <h2 id="pretty-print">Pretty print</h2>
   <p>
@@ -110,7 +131,7 @@
   <p>
     Pick a local <code>.pdf</code> via the <strong>File</strong> loader and DiffFind renders it in
     your browser, extracts the text from every page, and compares that extracted text exactly as
-    if you'd pasted it directly. PDF loading is File-only — URL/curl sources don't support PDFs.
+    if you'd pasted it directly. PDFs can be loaded from a file or a Google Drive link, but not with cURL.
   </p>
   <p>
     When <strong>both</strong> Before and After are PDF-sourced, Compare draws the diff directly on
@@ -122,21 +143,31 @@
   </p>
   <p>Find-in-text and the scroll-sync minimap both work the same way against rendered PDF pages as they do against plain textareas.</p>
 
+  <h2 id="word">Comparing Word documents</h2>
+  <p>
+    A <code>.docx</code> file (up to 10 MB) is uploaded to DiffFind's server, converted, and shown formatted in place
+    of the text box. It isn't stored. When both sides are Word documents, changes are highlighted in the rendered
+    documents. Images, headers and footers, footnotes, and text boxes are not compared, and tracked changes are
+    compared as if accepted. Legacy <code>.doc</code> and password-protected files aren't supported.
+  </p>
+
+  <h2 id="spreadsheets">Comparing spreadsheets</h2>
+  <p>
+    Excel files (<code>.xls</code>, <code>.xlsx</code>) are read in your browser. All sheets are compared at once,
+    row by row, and each change carries a path such as <code>/Products/1/price</code> (sheet, row, column).
+  </p>
+
   <h2 id="inline-diff">The inline diff view</h2>
   <p>
-    After a comparison, the inline diff renders your full Before/After documents side by side,
-    line-numbered. Every changed line gets a light full-row tint (red on the left, green on the
-    right), and within that line, a character-level diff darkens only the exact characters that
-    differ — so <code>"price": 159.0</code> → <code>"price": 179.0</code> tints the whole line but
-    darkens only the digit that changed. Pure additions/deletions and moved text get their own
-    highlight colors, called out in the legend above the view.
+    After a comparison, the inline diff shows your full documents, line-numbered. Use the <strong>View</strong>
+    dropdown to choose <strong>Split</strong> (side by side) or <strong>Unified</strong> (one column, available for
+    text, JSON, YAML, XML, and CSV). Changed lines are tinted, and the exact characters that differ are darkened.
+    Additions, deletions, and moves have their own colors, shown in the legend.
   </p>
   <p>
-    The two panes scroll together, each keeping its own scrollbar. A thin minimap next to each pane
-    shows a tick for every changed line at its true position in the document, plus a rectangle for
-    your current viewport — click anywhere in it to jump straight there. Both the textareas and the
-    diff panes also have a shared drag handle underneath them to resize both sides of a pair
-    together, in addition to each element's own native corner-resize.
+    The two sides scroll together; the lock button unlocks them so you can scroll each on its own. The eye buttons
+    hide or show highlights on a side. A minimap marks every changed line — click it to jump there — and the drag
+    handles resize both sides together.
   </p>
 
   <h2 id="change-cards">Change cards and jump-to-line</h2>
@@ -160,19 +191,32 @@
   <h2 id="find">Finding text before you compare</h2>
   <p>
     The find bar above the two panels searches the raw text you're about to compare — not the
-    results — and highlights matches directly over the Before/After content as you type. A scope
+    results — and highlights matches directly over the Before/After content as you type. (With <strong>Semantic</strong> checked, described below, it searches only when you press <strong>Search</strong>.) A scope
     selector (Both / Before / After) controls where it searches: with a single side selected you get
     one running match count with Previous/Next; with <strong>Both</strong>, each side tracks its own
-    match and count, and Previous/Next steps them together in lockstep. This is entirely
-    client-side — nothing is sent to the server.
+    match and count, and Previous/Next steps them together in lockstep. This literal search runs in
+    your browser — nothing is sent to the server.
+  </p>
+  <h3>Search by meaning (Semantic)</h3>
+  <p>
+    Check <strong>Semantic</strong> next to the find box to find passages related to your query even when the
+    wording differs, then click <strong>Search</strong> or press Enter. Your content is sent to DiffFind's server,
+    which ranks passages with its own small embedding model — no AI vendor is involved unless you've selected one.
+    Matches are listed under <strong>Match details</strong>.
+  </p>
+  <p>
+    For direct questions such as "who is the tenant", an <strong>Answer</strong> box can quote the answer from each
+    document; click it to jump to the spot. With <strong>Standard (No AI)</strong> the answer is copied word for word
+    from your document. With a connected AI provider, the matches are sent to that provider to re-rank and answer.
+    "No answer found" means DiffFind wasn't confident enough to give one.
   </p>
 
   <h2 id="history">History</h2>
   <p>
     The <strong>History</strong> dropdown recalls your last 10 unique comparisons, stored in your
     browser. Picking a past entry restores each side the way it was originally loaded — plain text
-    is set directly, a file's cached content is restored, and a URL/curl entry re-runs that same
-    load fresh rather than replaying stale output. If Pretty print reformatted a side, history keeps
+    is set directly, a file's saved content is restored (large files may not fit in browser storage), and a URL, cURL,
+    or Google Drive entry fetches the content again rather than replaying stale output. If Pretty print reformatted a side, history keeps
     what you actually typed or loaded, not the reformatted version. Re-running an identical pair
     moves the existing entry to the top instead of duplicating it, and <strong>Clear history</strong>
     empties it.

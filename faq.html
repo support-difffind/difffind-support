@@ -26,7 +26,7 @@
       <a href="faq.html" class="active">FAQ</a>
     </nav>
     <div class="header-spacer"></div>
-    <a class="app-link" href="https://app.diffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
+    <a class="app-link" href="https://app.difffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
   </div>
 </header>
 
@@ -40,17 +40,17 @@
 
   <details class="faq-item">
     <summary>Do I need an account to use DiffFind?</summary>
-    <div class="faq-body">No. You can paste content and compare it, including with the default Heuristic AI provider, without signing in. Signing in with Google just saves your AI provider settings to your account so they follow you across devices — see <a href="account-and-settings.html">Account &amp; Settings</a>.</div>
+    <div class="faq-body">Not to compare documents. You need to sign in (Google, Apple, or email and password) to use AI — either the free monthly analyses or your own provider key. See <a href="account-and-settings.html">Account &amp; Settings</a>.</div>
   </details>
 
   <details class="faq-item">
     <summary>Is DiffFind free to use?</summary>
-    <div class="faq-body">There's no billing or subscription in DiffFind today — the deterministic comparison and the Heuristic AI provider are available with no payment required. If you connect a real AI provider (Claude, OpenAI, Gemini), you'll use your own API key with that vendor, subject to their own pricing.</div>
+    <div class="faq-body">Comparing on the web app is free, and signed-in users get a monthly allowance of free AI analyses. If you connect your own provider (Claude, OpenAI, Gemini, Groq, or OpenRouter), its pricing applies.</div>
   </details>
 
   <details class="faq-item">
     <summary>What formats does DiffFind support?</summary>
-    <div class="faq-body">Text, JSON, YAML, XML, and CSV (compared structurally), plus PDF via the File loader. Markdown, HTML, and source-code comparison aren't available yet. See <a href="comparing-documents.html#formats">Supported formats</a>.</div>
+    <div class="faq-body">Text, JSON, YAML, XML, and CSV, plus PDF, Word (.docx), Excel (.xls/.xlsx), and Google Docs, Sheets, and Slides links. Markdown, HTML, and source code can be compared as plain text. See <a href="comparing-documents.html#formats">Supported formats</a>.</div>
   </details>
 
   <div class="faq-category">Comparing documents</div>
@@ -77,14 +77,19 @@
 
   <details class="faq-item">
     <summary>Can I mix sources — say, a URL on one side and pasted text on the other?</summary>
-    <div class="faq-body">Yes. Each Before/After panel has its own independent loader (Plain, URL, curl, or File), so you can mix and match freely.</div>
+    <div class="faq-body">Yes. Each Before/After panel has its own loader (Plain, URL, cURL, File, or Google Drive).</div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Why can't DiffFind open my Google Drive link?</summary>
+    <div class="faq-body">On the web app the link must let anyone with it view and download the file. Otherwise, download the file and use the File loader. See <a href="comparing-documents.html#google-drive">Google Drive</a>.</div>
   </details>
 
   <div class="faq-category">AI semantic analysis</div>
 
   <details class="faq-item">
     <summary>Do I need an API key to get AI explanations of my changes?</summary>
-    <div class="faq-body">No. The default Heuristic provider generates interpretations without any key or network call. An API key is only needed if you choose a real provider (Claude, OpenAI, or Gemini) for potentially deeper analysis. See <a href="ai-semantic-analysis.html#providers">Choosing a provider</a>.</div>
+    <div class="faq-body">No. Sign in and use the free monthly Standard AI analyses. Without signing in, Standard (No AI) still describes changes using rules. See <a href="ai-semantic-analysis.html#providers">Choosing a provider</a>.</div>
   </details>
 
   <details class="faq-item">
@@ -101,17 +106,17 @@
 
   <details class="faq-item">
     <summary>Is my compared content stored on DiffFind's servers?</summary>
-    <div class="faq-body">No, not beyond what's needed to generate the response. Your comparison history and options are saved only in your own browser. See <a href="privacy-and-security.html">Privacy &amp; Security</a>.</div>
+    <div class="faq-body">No, not beyond what's needed to generate the response. Comparison history is saved only in your own browser. See <a href="privacy-and-security.html">Privacy &amp; Security</a>.</div>
   </details>
 
   <details class="faq-item">
     <summary>How is my AI provider API key protected?</summary>
-    <div class="faq-body">If you're signed in, it's encrypted at rest and only ever decrypted to serve your own requests. If you're not signed in, it stays in your browser's local storage and is sent only with your own requests. See <a href="privacy-and-security.html#api-keys">API keys</a>.</div>
+    <div class="faq-body">It's encrypted at rest, shown only as a short hint, and used only for your own requests. See <a href="privacy-and-security.html#api-keys">API keys</a>.</div>
   </details>
 
   <details class="faq-item">
     <summary>How do I delete my account or data?</summary>
-    <div class="faq-body">There's no self-service delete button yet — <a href="contact.html">contact us</a> from the email address on your account and we'll take care of it.</div>
+    <div class="faq-body">Open the <a href="https://app.difffind.com/account" target="_blank" rel="noopener noreferrer">Account page</a> and use <strong>Delete account</strong>. It's permanent. See <a href="account-and-settings.html#account-deletion">Account &amp; Settings</a>.</div>
   </details>
 
   <div class="next-steps">

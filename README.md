@@ -1,6 +1,6 @@
 # DiffFind Support
 
-The support/help center site for [DiffFind](https://app.diffind.com/) (marketing site:
+The support/help center site for [DiffFind](https://app.difffind.com/) (marketing site:
 [difffind.com](https://difffind.com)), covering how to compare documents, use AI semantic
 analysis, manage your account, and use the API.
 
@@ -29,6 +29,6 @@ edits to nav links need to be made per-file.
 
 ## Keeping this in sync with the app
 
-Content here reflects the behavior of the `mydiffchecker` app (README, API routes, and services)
+Content here reflects the behavior of the DiffFind app (its in-app documentation, UI, API routes, and services)
 as of the last update. When product behavior changes — new formats, new AI providers, new
 account/settings behavior — the relevant page(s) here should be updated to match.

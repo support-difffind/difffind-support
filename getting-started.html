@@ -26,7 +26,7 @@
       <a href="faq.html">FAQ</a>
     </nav>
     <div class="header-spacer"></div>
-    <a class="app-link" href="https://app.diffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
+    <a class="app-link" href="https://app.difffind.com/" target="_blank" rel="noopener noreferrer">Open DiffFind</a>
   </div>
 </header>
 
@@ -49,8 +49,8 @@
 
   <h2 id="what-is-difffind">What is DiffFind?</h2>
   <p>
-    DiffFind compares two pieces of content — text, JSON, YAML, XML, CSV, or PDF — and shows you
-    exactly what changed. It's built in two layers:
+    DiffFind compares two pieces of content — text, JSON, YAML, XML, CSV, PDF, Word, or
+    spreadsheets — and shows you exactly what changed. It's built in two layers:
   </p>
   <ul>
     <li>
@@ -60,7 +60,7 @@
       shows up as a false change.
     </li>
     <li>
-      <strong>AI semantic analysis</strong> is optional and runs on top of the deterministic
+      <strong>Semantic analysis</strong> is optional and runs on top of the deterministic
       result. It explains what a change <em>means</em> in plain language (a deadline changed, a
       requirement was removed, a value increased) — and every factual value it cites is checked
       against your source documents before it's shown as verified. See
@@ -70,7 +70,7 @@
 
   <h2 id="first-comparison">Your first comparison</h2>
   <ol>
-    <li>Open <a href="https://app.diffind.com/" target="_blank" rel="noopener noreferrer">app.diffind.com</a>.</li>
+    <li>Open <a href="https://app.difffind.com/" target="_blank" rel="noopener noreferrer">app.difffind.com</a>.</li>
     <li>Paste your original content into the <strong>Before</strong> panel, and the updated content into <strong>After</strong>.</li>
     <li>Click <strong>Compare</strong>.</li>
   </ol>
@@ -81,8 +81,9 @@
   </p>
   <div class="callout note">
     <strong>Want an AI explanation of the changes, not just the raw diff?</strong>
-    Turn on semantic analysis in the Analysis dropdown before comparing — see
-    <a href="ai-semantic-analysis.html">AI Semantic Analysis</a> for how to pick a provider.
+    Out of the box DiffFind uses <strong>Standard (No AI)</strong>, a rule-based analysis with no AI model.
+    Sign in to get free AI analyses every month, or connect your own provider — see
+    <a href="ai-semantic-analysis.html#providers">Choosing a provider</a>.
   </div>
 
   <h2 id="loading-content">Loading content without copy-pasting</h2>
@@ -93,10 +94,11 @@
   <ul>
     <li><strong>URL</strong> — fetches a GET request and loads the response body.</li>
     <li><strong>curl</strong> — paste a full curl command; it's parsed and executed for you, and the response body is loaded.</li>
-    <li><strong>File</strong> — reads a local file directly in your browser, including <strong>.pdf</strong> files.</li>
+    <li><strong>File</strong> — loads a local file, including <strong>PDF</strong>, <strong>Word (.docx)</strong> and <strong>Excel (.xls/.xlsx)</strong>.</li>
+    <li><strong>Google Drive</strong> — paste a Google Docs, Sheets, Slides or Drive sharing link.</li>
   </ul>
   <p>
-    Full details, including how PDF comparison works, are in
+    Full details, including how PDF, Word and spreadsheet comparison work, are in
     <a href="comparing-documents.html">Comparing Documents</a>.
   </p>
 
@@ -104,7 +106,7 @@
   <p>After you compare, you'll see two things:</p>
   <ul>
     <li>
-      An <strong>inline diff</strong> view — your two documents side by side, line-numbered, with
+      An <strong>inline diff</strong> view — your two documents side by side (or unified), line-numbered, with
       changed lines tinted and the exact changed characters darkened within each line.
     </li>
     <li>
@@ -117,6 +119,12 @@
   <p>
     Use the <strong>Show</strong> filter bar to hide/show change types, and the find bar above the
     panels to search the raw text you're about to compare.
+  </p>
+
+  <p>
+    Want DiffFind in its own window? The optional
+    <a href="https://difffind.com/chrome-extension/" target="_blank" rel="noopener noreferrer">DiffFind Launcher</a>
+    Chrome extension adds a toolbar button that opens the app. It only launches DiffFind; it doesn't read your pages.
   </p>
 
   <h2 id="next-steps">Where to go next</h2>
